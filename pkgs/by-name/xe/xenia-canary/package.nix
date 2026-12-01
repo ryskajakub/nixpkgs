@@ -3,7 +3,7 @@
   python3,
   gtk3,
   lz4,
-  SDL2,
+  sdl3,
   pkg-config,
   vulkan-loader,
   ninja,
@@ -33,14 +33,14 @@ let
 in
 llvmPackages_20.stdenv.mkDerivation {
   pname = "xenia-canary";
-  version = "0-unstable-2026-10-16";
+  version = "0-unstable-2026-11-29";
 
   src = fetchFromGitHub {
     owner = "xenia-canary";
     repo = "xenia-canary";
     fetchSubmodules = true;
-    rev = "dac2794ca72e20b2cb5e6ca9e765da8811a19d6d";
-    hash = "sha256-UA9fVkvObrWvGBdYYoAKQdJBp4nHN5B+1mKTbWihJNg=";
+    rev = "1650ca70437245b312d24af5a1bd7d415e73297b";
+    hash = "sha256-9OnU7h3qeEbwRP4N65COOi1w94MnZMOXbyab21dIh5M=";
   };
 
   dontConfigure = true;
@@ -67,7 +67,7 @@ llvmPackages_20.stdenv.mkDerivation {
   buildInputs = [
     gtk3
     lz4
-    SDL2
+    sdl3
   ];
 
   buildPhase = ''
@@ -114,7 +114,10 @@ llvmPackages_20.stdenv.mkDerivation {
     description = "Xbox 360 Emulator Research Project";
     homepage = "https://github.com/xenia-canary/xenia-canary";
     license = lib.licenses.bsd3;
-    maintainers = with lib.maintainers; [ tuxy ];
+    maintainers = with lib.maintainers; [
+      iedame
+      tuxy
+    ];
     mainProgram = "xenia_canary";
     platforms = [ "x86_64-linux" ];
   };
